@@ -1,0 +1,17 @@
+# dsh-forge-azure bundle layer.
+#
+# This patch inserts only the Azure DevOps provider row. It requires the forge registry
+# (@deepseek-ai/dsh-experimental-forge) to be active, for example through the official
+# forge bundle or through the optional overlay in cordis.forge-registry.patch.yml.
+#
+# Legacy <org>.visualstudio.com addresses are normalized to dev.azure.com, so the default
+# host list needs no extra entries. The provider reads its PAT from AZURE_DEVOPS_TOKEN (or
+# the configured tokenEnv) and never stores it in this file.
+#
+# Do not add a second row with id `forge` here: the Loader rejects duplicate ids.
+- insert:
+    - id: forge-azure
+      name: dsh-forge-azure
+      config:
+        hosts:
+          - dev.azure.com

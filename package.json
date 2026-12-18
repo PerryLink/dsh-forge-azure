@@ -1,0 +1,59 @@
+{
+  "name": "dsh-forge-azure",
+  "version": "0.1.0",
+  "description": "Azure DevOps Repos (dev.azure.com) provider for the DeepSeek Harness 0.3.x forge registry, reading and updating pull requests through the Azure DevOps REST API with a personal access token.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "PerryLink",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./provider": "./src/provider.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./cordis.forge-registry.patch.yml": "./cordis.forge-registry.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "src",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "cordis.forge-registry.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.3 <0.4.0",
+    "node": ">=24.9.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PerryLink/dsh-forge-azure.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-forge-azure#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-forge-azure/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "forge",
+    "azure",
+    "azure-devops",
+    "pull-request"
+  ]
+}

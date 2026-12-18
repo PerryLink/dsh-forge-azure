@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Azure DevOps 变更请求",
+    "description": "通过 Azure DevOps REST API 为 forge 注册表读取 Azure Repos Pull Request：状态、检查、差异、文件与描述，并支持标记就绪与合并。"
+  }
+}

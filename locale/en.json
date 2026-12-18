@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Azure DevOps change requests",
+    "description": "Read Azure Repos pull requests for the forge registry through the Azure DevOps REST API: status, checks, diffs, files, descriptions, plus mark-ready and merge actions."
+  }
+}
