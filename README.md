@@ -1,9 +1,11 @@
 # dsh-forge-azure
 
-> **状态（2026-12-18）**：本地 MVP。未 git push、未打 tag、未发布 npm；未修改 DSH 官方仓；
+> **状态（2026-12-18，包版本 0.1.1）**：本地 MVP，DSH `0.3.0-rc.4` 兼容/验证轮。发布口径：**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**；首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `.github/workflows/release.yml`，后续 OIDC 发布前需先补该 workflow）。未修改 DSH 官方仓；
 > 未读写真实 `~/.dsh`；**未连接过真实 Azure DevOps 组织，也没有使用真实 PAT**。
-> 所有“已实现/已验证”都以本地 loopback mock HTTP 测试与真实 DSH 0.3.0-rc.3
+> 所有“已实现/已验证”都以本地 loopback mock HTTP 测试与真实 DSH 0.3.0-rc.3 / 0.3.0-rc.4
 > `ForgeService` 集成测试为依据。
+>
+> 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 DeepSeek Harness **0.3.x** 的 Azure DevOps Repos（`dev.azure.com`）forge provider：
 provider 库 + Cordis 插件包装。读取 pull request 的状态、检查、diff、文件与描述，并实现
@@ -14,10 +16,12 @@ provider 库 + Cordis 插件包装。读取 pull request 的状态、检查、di
 ## 0. 结论速览
 
 - **官方 forge provider 仍只有 GitHub / GitLab**；`packages/experimental/` 下没有 Azure 实现。
-- **契约**：本机 checkout `/home/yy/deepseek-harness` 为 **0.3.0-rc.3**（提交 `d87fa15ef2`）。
-  npm 上 `@deepseek-ai/dsh-experimental-forge` 已有 **0.3.0-rc.4**；下载 rc.4 tarball 后对比
-  `src/types.ts` 与 rc.3 本地文件 **完全一致（diff 0 行）**，`ForgeProvider` 必需方法集合未变。
-- **社区现状**：npm `dsh-forge-azure` **404**；GitHub 仅检索到
+- **契约**：本机 checkout `/home/yy/deepseek-harness` 为 **0.3.0-rc.4**（提交 `9e7a095561`；
+  最初研究基线是 0.3.0-rc.3 `d87fa15ef2`）。npm 上 `@deepseek-ai/dsh-experimental-forge` 为
+  **0.3.0-rc.4**；rc.3 → rc.4 的 `src/types.ts`、`src/keys.ts` diff 为空，
+  `ForgeProvider` 必需方法集合未变；2026-12-18 在 rc.4 checkout 上真实 `ForgeService`
+  集成测试通过。
+- **社区现状**：npm `dsh-forge-azure` **404**（2026-12-19 发布前查询；0.1.1 由 2026-12-18-rc4 发布流程首发）；GitHub 仅检索到
   [`yishao1224-design/dsh-forge-azure`](https://github.com/yishao1224-design/dsh-forge-azure)
   （0★，2026-11-23 创建，README 自述“未经真实环境验证”的**只读** provider；包名
   `@local/dsh-forge-azure`，`private: true`，面向 DSH 0.2.3-alpha.2，未发 npm）。
@@ -40,7 +44,7 @@ provider 库 + Cordis 插件包装。读取 pull request 的状态、检查、di
 
 依据：
 
-- `/home/yy/deepseek-harness/packages/experimental/forge/src/types.ts`（0.3.0-rc.3）
+- `/home/yy/deepseek-harness/packages/experimental/forge/src/types.ts`（2026-12-18 复核时 checkout 为 0.3.0-rc.4 `9e7a095561`；rc.3 `d87fa15ef2` 为最初研究基线）
 - `/home/yy/deepseek-harness/packages/experimental/forge/src/keys.ts`、`index.ts`
 - `/mnt/d/Projects/dsh/_work/dsh-forge-gitee`（已有 Gitee provider 的实现与测试模式，只读参考）
 - npm tarball `@deepseek-ai/dsh-experimental-forge@0.3.0-rc.4`（`npm pack` 到 `/tmp` 核对）
@@ -174,7 +178,7 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 
 | 查询 | 结果 |
 |---|---|
-| `GET https://registry.npmjs.org/dsh-forge-azure` | **HTTP 404**（当时无此 npm 包） |
+| `GET https://registry.npmjs.org/dsh-forge-azure` | **HTTP 404**（2026-12-19 发布前查询，当时无此 npm 包） |
 | npm search `dsh-forge-azure` / `azure devops dsh` | 未发现 Azure DevOps 的 DSH forge provider；命中的是 DSH 官方包、`@azure/*` SDK、无关包 |
 | GitHub repo 搜索 `dsh-forge-azure` | **total_count = 1**，仅 `yishao1224-design/dsh-forge-azure` |
 | GitHub repo 搜索 `azure devops deepseek harness forge` | **total_count = 1**，同一个仓库 |
@@ -196,8 +200,8 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 
 | 维度 | 本项目 `dsh-forge-azure` | 社区 `yishao1224-design/dsh-forge-azure` |
 |---|---|---|
-| 目标 DSH | 0.3.0-rc.3 / rc.4 契约（本机 0.3.0-rc.3 真实 `ForgeService` 集成测试） | 0.2.3-alpha.2 依赖；未在 0.3.x 验证 |
-| 包身份 | `dsh-forge-azure@0.1.0`，bundle/库元数据，准备发布 | `@local/dsh-forge-azure`，`private: true` |
+| 目标 DSH | 0.3.0-rc.3 / rc.4 契约（2026-12-18 在 0.3.0-rc.4 checkout 真实 `ForgeService` 集成测试 79/79 通过；rc.3 早前亦通过） | 0.2.3-alpha.2 依赖；未在 0.3.x 验证 |
+| 包身份 | `dsh-forge-azure@0.1.1`，bundle/库元数据，准备发布 | `@local/dsh-forge-azure`，`private: true` |
 | 写路径 | `markReady`、`merge` 已实现并经 mock 验证 | 只读；写操作返回失败 |
 | 读路径 | 必需方法 + `fetchChecks` + `readDescription` | 另含 viewer 列表、review 线程读取 |
 | 令牌 | `AZURE_DEVOPS_TOKEN`（可配 `tokenEnv`；兼容 `token`） | `DSH_OKF_AZURE_TOKEN`/`DSH_OKF_GIT_TOKEN` |
@@ -212,7 +216,7 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 
 市场引用：
 
-- npm：<https://registry.npmjs.org/dsh-forge-azure>（404）、<https://www.npmjs.com/package/dsh-forge-azure>
+- npm：<https://registry.npmjs.org/dsh-forge-azure>（2026-12-19 发布前 404）、<https://www.npmjs.com/package/dsh-forge-azure>
 - GitHub 仓库：<https://github.com/yishao1224-design/dsh-forge-azure>
 - 社区仓 `package.json`：<https://raw.githubusercontent.com/yishao1224-design/dsh-forge-azure/main/package.json>
 - 社区仓 README：<https://raw.githubusercontent.com/yishao1224-design/dsh-forge-azure/main/README.md>
@@ -226,7 +230,7 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 
 ```text
 dsh-forge-azure/
-├── package.json                  # dsh-forge-azure@0.1.0；type module；MIT；dsh.bundle.patch；engines.dsh
+├── package.json                  # dsh-forge-azure@0.1.1；type module；MIT；dsh.bundle.patch；engines.dsh
 ├── cordis.patch.yml              # bundle patch：插入 id/name = forge-azure 的 provider 行
 ├── cordis.forge-registry.patch.yml  # 可选 overlay：仅插入 forge 注册表（无官方 forge bundle 时）
 ├── locale/{en,zh}.json           # Plugins 页的 title/description
@@ -251,6 +255,7 @@ dsh-forge-azure/
 │   ├── provider.test.mjs
 │   ├── actions.test.mjs
 │   └── plugin.test.mjs           # 真实 DSH ForgeService + Cordis 集成
+├── CHANGELOG.md
 ├── README.md
 └── LICENSE
 ```
@@ -367,7 +372,8 @@ dsh-forge-azure/
 ### 2.5 与 DSH 插件 API 的匹配
 
 - 契约按 `@deepseek-ai/dsh-experimental-forge` **0.3.0-rc.3** 实现，并与 rc.4 的
-  `types.ts` 核对一致；`package.json` 的 `engines.dsh` 为 `>=0.3.0-rc.3 <0.4.0`。
+  `types.ts` 核对一致（2026-12-18 在 rc.4 checkout 真实 `ForgeService` 集成测试通过）；
+  `package.json` 的 `engines.dsh` 为 `>=0.3.0-rc.3 <0.4.0`（strict semver 接受 `0.3.0-rc.4` 与 `0.3.0-rc.3`）。
 - 键一致：`src/keys.js` 实现 `<forge>:<host>/<owner>/<name>#<number>`（全小写），
   `test/plugin.test.mjs` 用 checkout 编译产物中的 `changeRequestKey` 对照。
 - Cordis 入口：`src/index.js` 导出 `name: 'forge-azure'`、`inject: ['forge']`、`apply`；
@@ -381,15 +387,15 @@ dsh-forge-azure/
 
 ### 3.1 前提
 
-- DSH 0.3.0-rc.3+（`<0.4.0`）与 Node ≥24.9（本机实测 Node `v24.22.3`）。
+- DSH 0.3.0-rc.3+（`<0.4.0`；含 0.3.0-rc.4）与 Node ≥24.9（本机实测 Node `v24.22.3`）。
 - 已启用 forge 注册表（官方 forge bundle，或本包的可选 overlay）。
 - Azure DevOps PAT：只读建议 *Code (Read)*；需要 `markReady`/`merge` 时需 *Code (Read & write)*。
   PAT 的细粒度 scope 未在真实账号上验证。
 - PAT 只应放在环境变量中，不要写进提交的配置文件。
 
-### 3.2 作为 DSH bundle 安装（本地目录，未发布 npm）
+### 3.2 作为 DSH bundle 安装（npm 首发 / 本地目录）
 
-> 本轮**未**在真实 profile 中执行安装与启动，以下为 DSH bundle 约定用法。
+> **0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing，需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `.github/workflows/release.yml`，后续 OIDC 发布前需先补该 workflow，详见 `PUBLISHING.md`）。本轮**未**在真实 profile 中执行安装与启动，以下为 DSH bundle 约定用法。
 
 ```bash
 # 1) 设置 PAT（Windows PowerShell: $env:AZURE_DEVOPS_TOKEN = '<your PAT>'）
@@ -488,8 +494,10 @@ ctx.forge.register(provider)
 npm test
 ```
 
-本机结果（2026-12-18）：**79/79 通过**，19 suites，6 个测试文件；含 8 项真实 DSH
+本机结果（2026-12-18；DSH checkout `0.3.0-rc.4` `9e7a095561`）：**79/79 通过**，19 suites，6 个测试文件；含 8 项真实 DSH
 `ForgeService` 集成测试。若本地 checkout 缺失，集成测试会自动 skip（可设 `DSH_ROOT`）。
+
+按 strict 与 `includePrerelease: true` 两种 semver 规则实测 `engines.dsh: >=0.3.0-rc.3 <0.4.0` 均接受 `0.3.0-rc.4` / `0.3.0-rc.3`，拒绝 `0.4.0-0`。
 
 ### 4.2 覆盖点
 
@@ -591,7 +599,7 @@ npm test
 13. **旧式 URL 归一化**：只验证了 URL 解析（测试），未在真实旧式组织验证。
 14. **合并方法**：不查询仓库允许的合并策略；`mergeMethods` 是配置值。Azure 的
     `rebaseMerge` 未映射；`merge → noFastForward` 不删除源分支（显式 `deleteSourceBranch:false`）。
-15. **托管目标**：未创建 GitHub remote、未 push/tag、未 npm publish；未在隔离 profile
+15. **托管与发布**：GitHub 仓库 `PerryLink/dsh-forge-azure` 已存在；**0.1.1 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `release.yml`，后续 OIDC 前需补）。未在隔离 profile
     做 `dsh` 启动/安装/UI 渲染验证（本轮无真实凭据，也未触碰真实 `~/.dsh`）。
 
 ### 5.3 请求成本
@@ -634,8 +642,8 @@ evaluations（可能多页）= 4+ 次请求；每批最多 `snapshotBatchSize=4`
   文档建议用环境变量。
 - **写操作**：`markReady`/`merge` 只在显式调用时发出 PATCH；不自动合并、不绕过策略、
   不删除源分支、不尝试自动重试写请求；不确定结果需调用方在 host 上核对。
-- **作用域**：只创建/修改 `/mnt/d/Projects/dsh/_work/dsh-forge-azure`；未改 DSH 源码、
-  其他仓库或真实 profile；未 push/tag/publish。
+- **作用域**：只创建/修改本仓（`/mnt/d/Projects/dsh/plugins/dsh-forge-azure`）；未改 DSH 源码、
+  其他仓库或真实 profile；发布由主代理 2026-12-18-rc4 流程执行，本开发子代理未 push/tag/publish。
 
 ---
 
@@ -656,19 +664,20 @@ npm test                 # 79 项测试（DSH checkout 缺失时自动跳过集�
 | `src/urls.js` / `src/mapping.js` / `src/diff.js` | 身份/映射/补丁生成 |
 | `test/mock-azure.mjs` | 回环 mock；支持失败、延迟、head 竞态、完成响应丢失；记录脱敏请求 |
 | `test/plugin.test.mjs` | 真实 DSH 0.3.0-rc.x `ForgeService` + Cordis 集成 |
+| `CHANGELOG.md` | 版本与 DSH 兼容性变更记录 |
 | `README.md` | 本研究/实现/限制文档 |
 
 ---
 
 ## 8. 参考来源
 
-DSH（本机 checkout `/home/yy/deepseek-harness`，0.3.0-rc.3，`d87fa15ef2`）：
+DSH（本机 checkout `/home/yy/deepseek-harness`，0.3.0-rc.4，`9e7a095561`；最初研究基线为 rc.3 `d87fa15ef2`）：
 
 - `packages/experimental/forge/src/types.ts`、`src/keys.ts`、`src/index.ts`、`package.json`
 - `packages/experimental/forge-github/src/{provider.ts,graphql.ts}`、
   `packages/experimental/forge-gitlab/src/{provider.ts,status.ts,urls.ts}`
 - `packages/experimental/forge-bundle/`、`docs/subsystems/forge.md`
-- npm `@deepseek-ai/dsh-experimental-forge@0.3.0-rc.4`（`src/types.ts` 与 rc.3 对比）
+- npm `@deepseek-ai/dsh-experimental-forge@0.3.0-rc.4`（`src/types.ts`/`src/keys.ts` 与 rc.3 对比，diff 为空）
 - 参考实现：`/mnt/d/Projects/dsh/_work/dsh-forge-gitee`（`src/*`、`test/*`、`README.md`）
 
 Azure DevOps / Microsoft Learn（2026-12-18 访问）：
@@ -688,11 +697,11 @@ Azure DevOps / Microsoft Learn（2026-12-18 访问）：
 社区/市场：
 
 - [yishao1224-design/dsh-forge-azure](https://github.com/yishao1224-design/dsh-forge-azure)
-- [npm registry: dsh-forge-azure（404）](https://registry.npmjs.org/dsh-forge-azure)
+- [npm registry: dsh-forge-azure（2026-12-19 发布前 404）](https://registry.npmjs.org/dsh-forge-azure)
 - [npm registry: @deepseek-ai/dsh-experimental-forge](https://registry.npmjs.org/@deepseek-ai/dsh-experimental-forge)
 - [dsh-forge-gitee（参考实现）](https://github.com/PerryLink/dsh-forge-gitee)
 
 ---
 
-*状态：本地 MVP 定稿（2026-12-18）。未真实账号验证；未 push/tag/publish；
-等待 lead 审阅后决定是否创建 remote、继续真实组织验证或扩展 viewer/review 能力。*
+*状态：本地 MVP 定稿（2026-12-18）；0.1.1 为 DSH 0.3.0-rc.4 兼容/验证轮，**由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing 需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `release.yml`）。未真实账号验证；发布动作由主代理流程执行，本开发子代理未 push/tag/publish；
+等待后续真实组织验证或扩展 viewer/review 能力。*

@@ -1,7 +1,7 @@
 /** Minimal Azure DevOps REST HTTP client with PAT Basic auth, token redaction, and error classification. */
 
 /** User-Agent sent with every request. */
-const USER_AGENT = 'dsh-forge-azure/0.1.0'
+const USER_AGENT = 'dsh-forge-azure/0.1.1'
 
 /** Wording Azure DevOps uses for throttling refusals. */
 const RATE_LIMIT = /rate[\s_-]*limit|too many requests|throttl/i
