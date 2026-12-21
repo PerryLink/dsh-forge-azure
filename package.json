@@ -1,6 +1,6 @@
 {
   "name": "dsh-forge-azure",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Azure DevOps Repos (dev.azure.com) provider for the DeepSeek Harness 0.3.x forge registry, reading and updating pull requests through the Azure DevOps REST API with a personal access token.",
   "type": "module",
   "private": false,

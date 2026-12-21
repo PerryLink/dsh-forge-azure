@@ -1,6 +1,6 @@
 # dsh-forge-azure
 
-> **状态（2026-12-18，包版本 0.1.3）**：本地 MVP，DSH `0.3.0-rc.4` 兼容/验证轮。发布口径：**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**；首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓已含 `.github/workflows/release.yml`（当前版本存在性 guard + OIDC，见 PUBLISHING.md））。未修改 DSH 官方仓；
+> **状态（2026-12-18，包版本 0.1.4）**：本地 MVP，DSH `0.3.0-rc.4` 兼容/验证轮。发布口径：**0.1.4 由 2026-12-18-rc4 发布流程首发到 npm**；首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing（需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓已含 `.github/workflows/release.yml`（当前版本存在性 guard + OIDC，见 PUBLISHING.md））。未修改 DSH 官方仓；
 > 未读写真实 `~/.dsh`；**未连接过真实 Azure DevOps 组织，也没有使用真实 PAT**。
 > 所有“已实现/已验证”都以本地 loopback mock HTTP 测试与真实 DSH 0.3.0-rc.3 / 0.3.0-rc.4
 > `ForgeService` 集成测试为依据。
@@ -21,7 +21,7 @@ provider 库 + Cordis 插件包装。读取 pull request 的状态、检查、di
   **0.3.0-rc.4**；rc.3 → rc.4 的 `src/types.ts`、`src/keys.ts` diff 为空，
   `ForgeProvider` 必需方法集合未变；2026-12-18 在 rc.4 checkout 上真实 `ForgeService`
   集成测试通过。
-- **社区现状**：npm `dsh-forge-azure` **404**（2026-12-19 发布前查询；0.1.3 由 2026-12-18-rc4 发布流程首发）；GitHub 仅检索到
+- **社区现状**：npm `dsh-forge-azure` **404**（2026-12-19 发布前查询；0.1.4 由 2026-12-18-rc4 发布流程首发）；GitHub 仅检索到
   [`yishao1224-design/dsh-forge-azure`](https://github.com/yishao1224-design/dsh-forge-azure)
   （0★，2026-11-23 创建，README 自述“未经真实环境验证”的**只读** provider；包名
   `@local/dsh-forge-azure`，`private: true`，面向 DSH 0.2.3-alpha.2，未发 npm）。
@@ -201,7 +201,7 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 | 维度 | 本项目 `dsh-forge-azure` | 社区 `yishao1224-design/dsh-forge-azure` |
 |---|---|---|
 | 目标 DSH | 0.3.0-rc.3 / rc.4 契约（2026-12-18 在 0.3.0-rc.4 checkout 真实 `ForgeService` 集成测试 79/79 通过；rc.3 早前亦通过） | 0.2.3-alpha.2 依赖；未在 0.3.x 验证 |
-| 包身份 | `dsh-forge-azure@0.1.3`，bundle/库元数据，准备发布 | `@local/dsh-forge-azure`，`private: true` |
+| 包身份 | `dsh-forge-azure@0.1.4`，bundle/库元数据，准备发布 | `@local/dsh-forge-azure`，`private: true` |
 | 写路径 | `markReady`、`merge` 已实现并经 mock 验证 | 只读；写操作返回失败 |
 | 读路径 | 必需方法 + `fetchChecks` + `readDescription` | 另含 viewer 列表、review 线程读取 |
 | 令牌 | `AZURE_DEVOPS_TOKEN`（可配 `tokenEnv`；兼容 `token`） | `DSH_OKF_AZURE_TOKEN`/`DSH_OKF_GIT_TOKEN` |
@@ -230,7 +230,7 @@ contents/raw 文件与 `package.json`。**“未发现”只代表本次抽样�
 
 ```text
 dsh-forge-azure/
-├── package.json                  # dsh-forge-azure@0.1.3；type module；MIT；dsh.bundle.patch；engines.dsh
+├── package.json                  # dsh-forge-azure@0.1.4；type module；MIT；dsh.bundle.patch；engines.dsh
 ├── cordis.patch.yml              # bundle patch：插入 id/name = forge-azure 的 provider 行
 ├── cordis.forge-registry.patch.yml  # 可选 overlay：仅插入 forge 注册表（无官方 forge bundle 时）
 ├── locale/{en,zh}.json           # Plugins 页的 title/description
@@ -395,7 +395,7 @@ dsh-forge-azure/
 
 ### 3.2 作为 DSH bundle 安装（npm 首发 / 本地目录）
 
-> **0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing，需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓已含 `.github/workflows/release.yml`（当前版本存在性 guard + OIDC，见 PUBLISHING.md），详见 `PUBLISHING.md`）。本轮**未**在真实 profile 中执行安装与启动，以下为 DSH bundle 约定用法。
+> **0.1.4 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing，需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓已含 `.github/workflows/release.yml`（当前版本存在性 guard + OIDC，见 PUBLISHING.md），详见 `PUBLISHING.md`）。本轮**未**在真实 profile 中执行安装与启动，以下为 DSH bundle 约定用法。
 
 ```bash
 # 1) 设置 PAT（Windows PowerShell: $env:AZURE_DEVOPS_TOKEN = '<your PAT>'）
@@ -599,7 +599,7 @@ npm test
 13. **旧式 URL 归一化**：只验证了 URL 解析（测试），未在真实旧式组织验证。
 14. **合并方法**：不查询仓库允许的合并策略；`mergeMethods` 是配置值。Azure 的
     `rebaseMerge` 未映射；`merge → noFastForward` 不删除源分支（显式 `deleteSourceBranch:false`）。
-15. **托管与发布**：GitHub 仓库 `PerryLink/dsh-forge-azure` 已存在；**0.1.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；release.yml 已含（当前版本存在性 guard））。未在隔离 profile
+15. **托管与发布**：GitHub 仓库 `PerryLink/dsh-forge-azure` 已存在；**0.1.4 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing，需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；release.yml 已含（当前版本存在性 guard））。未在隔离 profile
     做 `dsh` 启动/安装/UI 渲染验证（本轮无真实凭据，也未触碰真实 `~/.dsh`）。
 
 ### 5.3 请求成本
@@ -703,5 +703,5 @@ Azure DevOps / Microsoft Learn（2026-12-18 访问）：
 
 ---
 
-*状态：本地 MVP 定稿（2026-12-18）；0.1.3 为 DSH 0.3.0-rc.4 兼容/验证轮，**由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing 需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `release.yml`）。未真实账号验证；发布动作由主代理流程执行，本开发子代理未 push/tag/publish；
+*状态：本地 MVP 定稿（2026-12-18）；0.1.4 为 DSH 0.3.0-rc.4 兼容/验证轮，**由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing 需配置 trusted publisher: repo=PerryLink/dsh-forge-azure, workflow=release.yml, environment 空, permission=publish；本仓当前缺 `release.yml`）。未真实账号验证；发布动作由主代理流程执行，本开发子代理未 push/tag/publish；
 等待后续真实组织验证或扩展 viewer/review 能力。*
