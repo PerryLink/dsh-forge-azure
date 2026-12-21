@@ -10,7 +10,7 @@
 #
 # Do not add a second row with id `forge` here: the Loader rejects duplicate ids.
 - insert:
-    - id: forge-azure
+    - id: perrylink-forge-azure
       name: dsh-forge-azure
       config:
         hosts:
