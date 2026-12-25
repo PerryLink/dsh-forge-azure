@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 0.3.x 的 Azure DevOps Repos（`dev.azure.com`）Forge 提供器——注册到 `ctx.forge`，支持拉取请求状态、检查、diff、文件读取以及 `markReady` 与 `merge` 写操作。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · MIT · 零运行时依赖
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -108,6 +108,6 @@ export AZURE_DEVOPS_TOKEN="your-azure-devops-pat"
 npm test
 ```
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+本项目基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->

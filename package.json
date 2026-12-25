@@ -4,7 +4,7 @@
   "description": "Azure DevOps Repos (dev.azure.com) provider for the DeepSeek Harness 0.3.x forge registry, reading and updating pull requests through the Azure DevOps REST API with a personal access token.",
   "type": "module",
   "private": false,
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "PerryLink",
   "main": "./src/index.js",
   "exports": {
