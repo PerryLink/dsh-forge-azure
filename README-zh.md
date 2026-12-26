@@ -31,10 +31,13 @@ dsh plugin --profile <name> add dsh-forge-azure
 导出具有 Code（Read & Write）权限的 Azure DevOps 个人访问令牌（PAT）：
 
 ```bash
+# macOS / Linux
 export AZURE_DEVOPS_TOKEN="your-azure-devops-pat"
+# Windows PowerShell
+$env:AZURE_DEVOPS_TOKEN = "your-azure-devops-pat"
 ```
 
-通过 `cordis.patch.yml` 启用插件（若工作区尚未加载 `ctx.forge`，可一并引入 `cordis.forge-registry.patch.yml`）。完整配置说明见 [docs/configuration.md](docs/configuration.md)。
+通过 `cordis.patch.yml` 启用插件（若工作区尚未加载 `ctx.forge`，可一并引入 `cordis.forge-registry.patch.yml`），重启后在 Azure DevOps 仓库会话中直接试一句：`查看当前分支 PR 的状态和策略检查结果`。完整配置说明见 [docs/configuration.md](docs/configuration.md)。
 
 ## 核心能力
 

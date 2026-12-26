@@ -31,10 +31,13 @@ dsh plugin --profile <name> add dsh-forge-azure
 Export an Azure DevOps Personal Access Token (PAT) with Code (Read & Write) scope:
 
 ```bash
+# macOS / Linux
 export AZURE_DEVOPS_TOKEN="your-azure-devops-pat"
+# Windows PowerShell
+$env:AZURE_DEVOPS_TOKEN = "your-azure-devops-pat"
 ```
 
-Register the plugin via `cordis.patch.yml` (or enable the registry patch `cordis.forge-registry.patch.yml` if your workspace does not already load `ctx.forge`). Full wiring examples are in [docs/configuration.md](docs/configuration.md).
+Register the plugin via `cordis.patch.yml` (or enable the registry patch `cordis.forge-registry.patch.yml` if your workspace does not already load `ctx.forge`), then try in an Azure DevOps repo: `Check the open pull request status and policy checks for this branch`. Full wiring examples are in [docs/configuration.md](docs/configuration.md).
 
 ## Core Capabilities
 
