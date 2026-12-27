@@ -36,5 +36,14 @@ export const inject = ['forge']
  */
 export function apply(ctx, config = {}) {
   const provider = new AzureProvider(config)
-  ctx.forge.register(provider)
+  if (typeof ctx.effect === 'function') {
+    ctx.effect(() => {
+      const dispose = ctx.forge.register(provider)
+      return () => {
+        if (typeof dispose === 'function') dispose()
+      }
+    }, 'forge-azure: provider')
+  } else {
+    ctx.forge.register(provider)
+  }
 }

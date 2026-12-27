@@ -1,5 +1,7 @@
 # dsh-forge-azure
 
+[简体中文](README.md) · [English](README-en.md)
+
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English | [简体中文](README-zh.md)
@@ -7,12 +9,17 @@ English | [简体中文](README-zh.md)
 **Azure DevOps Repos (`dev.azure.com`) forge provider for DeepSeek Harness 0.3.x — registers into `ctx.forge` to inspect pull requests, checks, diffs, and files, and run `markReady` and `merge`.**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**923**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-forge-azure)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-forge-azure 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Overview
 
@@ -80,7 +87,7 @@ Configure the provider through `cordis.patch.yml` and environment variables; see
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25`
 - **Runtime dependencies**: Zero
 - **Target forge**: Azure DevOps Repos (`dev.azure.com`)
@@ -114,3 +121,7 @@ npm test
 Licensed under the [Apache-2.0](LICENSE) License.
 
 <!-- automd:footer -->
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
