@@ -2,12 +2,12 @@
 
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | 简体中文
+[English](README-en.md) | 简体中文
 
 **面向 DeepSeek Harness 0.3.x 的 Azure DevOps Repos（`dev.azure.com`）Forge 提供器——注册到 `ctx.forge`，支持拉取请求状态、检查、diff、文件读取以及 `markReady` 与 `merge` 写操作。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · 零运行时依赖
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -81,7 +81,7 @@ $env:AZURE_DEVOPS_TOKEN = "your-azure-devops-pat"
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **运行时依赖**：零依赖
 - **目标托管平台**：Azure DevOps Repos（`dev.azure.com`）
 
