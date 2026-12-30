@@ -1,15 +1,13 @@
 # dsh-forge-azure
 
-[简体中文](README.md) · [English](README-en.md)
-
 [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 English | [简体中文](README-zh.md)
 
-**Azure DevOps Repos (`dev.azure.com`) forge provider for DeepSeek Harness 0.3.x — registers into `ctx.forge` to inspect pull requests, checks, diffs, and files, and run `markReady` and `merge`.**
+**Azure DevOps Repos (`dev.azure.com`) forge provider for DeepSeek Harness 0.4.x — registers into `ctx.forge` to inspect pull requests, checks, diffs, and files, and run `markReady` and `merge`.**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` (`0.4.1-alpha.1` PTC default mode compatible) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,13 +15,13 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-forge-azure 对当前工作区执行一次快速检查并输出结构化摘要。
+> Check the open pull request status, policy checks, and diff for the current Azure DevOps branch.
 
 ## Overview
 
-`dsh-forge-azure` implements the DeepSeek Harness (DSH) 0.3.x `ForgeProvider` contract for Azure DevOps Repos (`dev.azure.com`). It ships both as a zero-dependency provider library and as a Cordis plugin bundle (`cordis.patch.yml`, plus optional `cordis.forge-registry.patch.yml`), bridging Azure DevOps into DSH's `ctx.forge` registry alongside the official GitHub and GitLab providers.
+`dsh-forge-azure` implements the DeepSeek Harness (DSH) 0.4.x `ForgeProvider` contract for Azure DevOps Repos (`dev.azure.com`). It ships both as a zero-dependency provider library and as a Cordis plugin bundle (`cordis.patch.yml`, plus optional `cordis.forge-registry.patch.yml`), bridging Azure DevOps into DSH's `ctx.forge` registry alongside the official GitHub and GitLab providers.
 
 It maps Azure's three-level `<organization>/<project>/<repository>` hierarchy cleanly onto DSH's `ForgeRepository` model (`forge: 'azure'`, `host: 'dev.azure.com'`, `owner: '<organization>/<project>'`, `name: '<repository>'`), enabling pull request status reads, checks, diffs, file lookups, `markReady`, and `merge`.
 
@@ -87,8 +85,8 @@ Configure the provider through `cordis.patch.yml` and environment variables; see
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (compatible with `0.4.1-alpha.1` PTC default mode)
+- **Node.js**: `^24.22.3 || >=26.13.1`
 - **Runtime dependencies**: Zero
 - **Target forge**: Azure DevOps Repos (`dev.azure.com`)
 
@@ -125,3 +123,4 @@ Licensed under the [Apache-2.0](LICENSE) License.
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->
