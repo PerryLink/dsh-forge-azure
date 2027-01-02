@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Azure DevOps change requests",
-    "description": "Read Azure Repos pull requests for the forge registry through the Azure DevOps REST API: status, checks, diffs, files, descriptions, plus mark-ready and merge actions."
+    "description": "Read Azure Repos pull requests for the forge registry through the Azure DevOps REST API: status, checks, diffs, files, descriptions, plus mark-ready and merge actions.",
+    "detail": "Zero-dependency Azure DevOps Repos (dev.azure.com) ctx.forge provider for DSH 0.4.x. Maps Azure's three-level org/project/repo hierarchy onto DSH's ForgeRepository model, supporting PR reads, policy checks, diffs, file lookup, markReady, and merge with HTTP Basic PAT auth via AZURE_DEVOPS_TOKEN, redirect blocking, and token redaction."
   }
 }

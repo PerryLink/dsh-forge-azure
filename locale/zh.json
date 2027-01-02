@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Azure DevOps 变更请求",
-    "description": "通过 Azure DevOps REST API 为 forge 注册表读取 Azure Repos Pull Request：状态、检查、差异、文件与描述，并支持标记就绪与合并。"
+    "description": "通过 Azure DevOps REST API 为 forge 注册表读取 Azure Repos Pull Request：状态、检查、差异、文件与描述，并支持标记就绪与合并。",
+    "detail": "面向 DSH 0.4.x 的 Azure DevOps Repos（dev.azure.com）ctx.forge 适配器（零运行时依赖）。将三层组织/项目/仓库坐标映射为标准 ForgeRepository 模型，支持 PR 状态、策略检查、差异、文件内容读取与 markReady / merge 写入；通过 AZURE_DEVOPS_TOKEN 环境变量以 HTTP Basic PAT 鉴权并禁用自动重定向，日志与错误均自动脱敏。"
   }
 }

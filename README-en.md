@@ -1,66 +1,65 @@
+<div align="center">
+
 # dsh-forge-azure
 
-[![npm version](https://img.shields.io/npm/v/dsh-forge-azure?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-forge-azure)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-forge-azure?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-forge-azure?ref=badge)
+**Azure DevOps Repos (dev.azure.com) Forge Provider Plugin for DSH 0.4.x**
 
-[简体中文](README.md) · [English](README-en.md)
+DSH 0.4.x · v0.1.7 · Forge Provider · Zero Runtime Dependencies
 
-**Azure DevOps Repos (dev.azure.com) provider for the DeepSeek Harness 0.3.x forge registry, reading and updating pull requests through the Azure DevOps REST API with a personal access token.**
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-<!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
-<!-- /automd:compat -->
+</div>
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+`dsh-forge-azure` (Cordis ID: `perrylink-forge-azure`) implements the DeepSeek Harness (DSH) 0.4.x `ForgeProvider` contract for Azure DevOps Repos (`dev.azure.com`), mapping Azure's three-level `<organization>/<project>/<repository>` hierarchy into `ctx.forge` for pull request status, policy checks, diffs, file reads, `markReady`, and `merge`.
 
-## Quick Start
+## Core Capabilities
 
-1. Install in your DSH profile:
+- **Three-Level Coordinate Mapping**: Normalizes `dev.azure.com` and legacy `.visualstudio.com` remotes and PR links into `owner: '<organization>/<project>'` and `name: '<repository>'`.
+- **Complete Required `ForgeProvider` Surface**: Implements `repositoryFromRemote`, `changeRequestFromUrl`, `changeRequestUrl`, `fetch`, `findByHead`, `readiness`, `markReady`, `merge`, `diff`, `fileText`, and `fileUrl`.
+- **Checks & Description Extensions**: Implements `fetchChecks`, `readDescription`, and `snapshotBatchSize` for richer PR review context in DSH.
+- **Hardened PAT Auth**: Sends `Authorization: Basic` headers from `AZURE_DEVOPS_TOKEN`, blocks automatic HTTP redirects (`redirect: 'manual'`), and redacts tokens from errors and logs.
+
+## Integration Surface
+
+| Layer | Supported Methods | Purpose |
+| --- | --- | --- |
+| Remote & URL parsing | `repositoryFromRemote`, `changeRequestFromUrl`, `changeRequestUrl` | Map `dev.azure.com` remotes and PR links to `ForgeRepository`. |
+| PR reads & files | `fetch`, `findByHead`, `readiness`, `diff`, `fileText`, `fileUrl` | Inspect pull request state, readiness, diffs, and repository files. |
+| PR writes | `markReady`, `merge` | Convert draft PRs to active and complete `merge` / `squash` / `rebase`. |
+| Optional extensions | `fetchChecks`, `readDescription`, `snapshotBatchSize` | Surface policy checks, PR descriptions, and snapshot batch sizing. |
+
+## Installation
+
+Requirements: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1` (pure ESM, zero runtime dependencies).
 
 ```bash
 dsh plugin --profile <name> add dsh-forge-azure
 ```
 
-2. Verify the plugin is mounted:
+Export an Azure DevOps PAT with minimum required Code scopes via `AZURE_DEVOPS_TOKEN`; if your workspace does not already load `ctx.forge`, also enable the bundled `cordis.forge-registry.patch.yml`.
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-forge-azure'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-forge-azure' -Context 0,4
-```
+## Configuration
 
-3. Uninstall anytime:
+| Key | Default | Description |
+| --- | --- | --- |
+| `hosts` | `["dev.azure.com"]` | Allowed Azure DevOps hostnames (legacy `.visualstudio.com` hosts normalize automatically). |
+| `tokenEnv` | `"AZURE_DEVOPS_TOKEN"` | Environment variable name holding the Azure DevOps PAT. |
+| `organization` | `undefined` | Optional default Azure DevOps organization name. |
+| `apiBaseUrl` | `undefined` | Optional custom REST API base URL for testing or custom gateways. |
+| `timeoutMs` | `15000` | Per-request HTTP timeout in milliseconds. |
 
-```bash
-dsh plugin --profile <name> remove dsh-forge-azure
-```
+See [docs/configuration.md](docs/configuration.md) for concurrency, pagination, and merge-method options.
 
-### Try this first after install
+## Security & Privacy
 
-> Use dsh-forge-azure to run a quick dry-run check on my current workspace and summarize the results.
+- **Credential Hygiene**: Tokens are sent solely in `Authorization: Basic` headers, never embedded in URLs or logs, and never forwarded across HTTP redirects (`redirect: 'manual'`).
+- **Verification Boundary**: Local loopback mock HTTP tests and real DSH `ForgeService` integration tests pass; live writes against a production Azure DevOps organization have not yet been verified—validate in a non-production repo first.
+- **Scope**: Targets cloud `dev.azure.com`; on-premises Azure DevOps Server custom URL paths are outside the default verification scope.
 
-### Install from DSH Desktop Marketplace
+## Documentation & License
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
-
-## Capabilities
-
-- **Declared Capabilities**: `tools:register`
-- **DSH 0.4.0-rc.1 Ready**: Uses Cordis 4.x lifecycle management, cancellation propagation, and strict schema validation.
-
-## Permissions & Security Boundary
-
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm test
-```
-
-Released under the Apache-2.0 License.
+- Chinese Market Brief: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Brief: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- Configuration & Ecosystem: [docs/configuration.md](docs/configuration.md) · [docs/family.md](docs/family.md)
+- License: Apache-2.0, see [LICENSE](LICENSE)
